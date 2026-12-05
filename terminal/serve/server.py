@@ -10171,6 +10171,9 @@ def _main(argv=None, *, lifecycle_event=None, interrupt_exit_code: int = 0) -> i
             except ValueError as e:
                 raise SystemExit(f"[strata] config {e}")
             print(f"[strata] layer split across GPUs {gpu_list(cfg)} ({split})", flush=True)
+        elif not groups and len(gpu_list(cfg)) > 1 and "--expert-parallel-device" in cfg["args"]:
+            print(f"[strata] GPUs {gpu_list(cfg)}: the cards compute each layer's experts together "
+                  "(--expert-parallel-device)", flush=True)
         elif not groups and len(gpu_list(cfg)) > 1:
             print(f"[strata] GPUs {gpu_list(cfg)}: the later card(s) serve as the peer expert tier (--peer-device)",
                   flush=True)
